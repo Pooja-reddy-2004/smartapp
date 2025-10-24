@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Complaint Thread Viewer</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #edf2f7;
+      padding: 30px;
+      text-align: center;
+    }
+    .thread-box {
+      background: white;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+      width: 80%;
+      text-align: left;
+    }
+    .status {
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <h2>Complaint Thread (XML + JSON)</h2>
+  <div id="threads"></div>
+
+  <script>
+    const xmlURL = "complaintThread.xml";
+    const jsonURL = "complaintThread.json";
+
+    Promise.all([
+      fetch(xmlURL).then(res => res.text()),
+      fetch(jsonURL).then(res => res.json())
+    ])
+    .then(([xmlData, jsonData]) => {
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(xmlData, "application/xml");
+      const complaints = xml.getElementsByTagName("complaint");
+      const threads = jsonData.threads;
+
+      let html = "";
+      for (let i = 0; i < complaints.length; i++) {
+        const c = complaints[i];
+        const id = c.getElementsByTagName("id")[0].textContent;
+        const user = c.getElementsByTagName("username")[0].textContent;
+        const title = c.getElementsByTagName("title")[0].textContent;
+        const category = c.getElementsByTagName("category")[0].textContent;
+        const desc = c.getElementsByTagName("description")[0].textContent;
+        const date = c.getElementsByTagName("date")[0].textContent;
+
+        const reply = threads.find(t => t.id == id);
+
+        html += `
+          <div class="thread-box">
+            <h3>${title} (by ${user})</h3>
+            <p><strong>Category:</strong> ${category}</p>
+            <p><strong>Description:</strong> ${desc}</p>
+            <p><strong>Date:</strong> ${date}</p>
+            ${reply ? `<p><strong>Response:</strong> ${reply.response}</p>
+                       <p class="status">Status: ${reply.status}</p>` : `<p>No response yet.</p>`}
+          </div>
+        `;
+      }
+
+      document.getElementById("threads").innerHTML = html;
+    });
+  </script>
+</body>
+</html>

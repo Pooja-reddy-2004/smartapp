@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<faqs>
+  <faq>
+    <question>how to submit a complaint</question>
+    <answer>Go to Submit Complaint module and fill out the form.</answer>
+  </faq>
+  <faq>
+    <question>how to track my complaint</question>
+    <answer>You can view complaint list to track the status.</answer>
+  </faq>
+  <faq>
+    <question>who handles complaints</question>
+    <answer>Each department handles their relevant complaints.</answer>
+  </faq>
+  <faq>
+    <question>how to contact admin</question>
+    <answer>Use the profile or admin logs page for details.</answer>
+  </faq>
+  <faq>
+    <question>what categories are available</question>
+    <answer>Categories include Electricity, Water, and Maintenance.</answer>
+  </faq>
+  <faq>
+    <question>how long does resolution take</question>
+    <answer>Resolution depends on department but usually within 2-3 days.</answer>
+  </faq>
+</faqs>

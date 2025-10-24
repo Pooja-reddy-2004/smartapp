@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Submit Complaint</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      background-image: url("login.png");
+      color: #333;
+      text-align: center;
+      padding: 50px;
+    }
+    .box {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    input, textarea, select {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    input[type="submit"] {
+      background-color: #ff7e5f;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Submit Complaint</h2>
+    <form action="submitComplaint.php" method="post">
+      <input type="text" name="username" placeholder="Your Username" required><br>
+      <input type="text" name="title" placeholder="Complaint Title" required><br>
+      <select name="category" required>
+        <option value="">Select Category</option>
+        <option value="Electricity">Electricity</option>
+        <option value="Water">Water</option>
+        <option value="Maintenance">Maintenance</option>
+      </select><br>
+      <textarea name="description" placeholder="Describe your issue..." required></textarea><br>
+      <input type="submit" value="Submit Complaint">
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Login & Signup</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url("login.png");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      margin-top: 200px;
+      background-color: rgba(0, 0, 0, 0.826);
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #48bb78;
+      color: white;
+      cursor: pointer;
+    }
+    .toggle {
+      text-align: center;
+      cursor: pointer;
+      color: #63b3ed;
+      margin-top: 10px;
+    }
+    .about-link {
+      text-align: center;
+      margin-top: 15px;
+    }
+    .about-link a {
+      color: #63b3ed;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 id="formTitle">Login</h2>
+
+    <!-- Login Form -->
+    <div id="loginForm">
+      <input type="text" id="loginUsername" placeholder="Username" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <select id="loginRole">
+        <option value="Student">Student</option>
+        <option value="Staff">Staff</option>
+        <option value="Admin">Admin</option>
+      </select>
+      <button onclick="validateLogin()">Login</button>
+      <div class="toggle" onclick="toggleForm()">Don't have an account? Sign up</div>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" style="display:none;">
+      <input type="text" id="signupUsername" placeholder="New Username" required>
+      <input type="password" id="signupPassword" placeholder="New Password" required>
+      <select id="signupRole">
+        <option value="Student">Student</option>
+        <option value="Staff">Staff</option>
+      </select>
+      <button onclick="registerUser()">Sign Up</button>
+      <div class="toggle" onclick="toggleForm()">Already have an account? Login</div>
+    </div>
+
+    <!-- About Us Link -->
+    <div style="text-align:center; margin-top: 15px;">
+      <a href="aboutus.html" style="color: #63b3ed;">About Us</a>
+    </div>
+    
+  </div>
+
+  <script>
+    let users = [];
+
+    const adminUser = {
+      username: "admin",
+      password: "admin123",
+      role: "Admin"
+    };
+
+    function toggleForm() {
+      const loginForm = document.getElementById("loginForm");
+      const signupForm = document.getElementById("signupForm");
+      const title = document.getElementById("formTitle");
+      if (loginForm.style.display === "none") {
+        loginForm.style.display = "block";
+        signupForm.style.display = "none";
+        title.textContent = "Login";
+      } else {
+        loginForm.style.display = "none";
+        signupForm.style.display = "block";
+        title.textContent = "Sign Up";
+      }
+    }
+
+    function registerUser() {
+      const username = document.getElementById("signupUsername").value;
+      const password = document.getElementById("signupPassword").value;
+      const role = document.getElementById("signupRole").value;
+
+      if (!username || !password) {
+        alert("Please fill all fields.");
+        return;
+      }
+
+      if (users.some(user => user.username === username)) {
+        alert("Username already exists.");
+        return;
+      }
+
+      users.push({ username, password, role });
+      alert("Signup successful! You can now login.");
+      toggleForm();
+    }
+
+    function validateLogin() {
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      const role = document.getElementById("loginRole").value;
+
+      const now = new Date().toISOString().slice(0, 19).replace("T", " ");
+
+      const user = users.find(u => u.username === username && u.password === password && u.role === role);
+
+      const isAdmin = (username === adminUser.username && password === adminUser.password && role === adminUser.role);
+
+      if (user || isAdmin) {
+        // Save login info in sessionStorage
+        sessionStorage.setItem("username", username);
+        sessionStorage.setItem("role", role);
+        sessionStorage.setItem("loginTime", now);
+
+        // Log to DB
+        fetch("logSession.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, role, login_time: now })
+        });
+
+        // Optional localStorage session log
+        storeSession(username, role);
+
+        // Redirect
+        if (role === "Admin") {
+          window.location.href = "http://localhost/smartapp/adminDashboard.php";
+        } else {
+          window.location.href = "http://localhost:8080/smartapp/home.jsp";
+        }
+      } else {
+        alert("Invalid credentials. Try again or sign up.");
+      }
+    }
+
+    function generateSessionID() {
+      return 'SID-' + Math.random().toString(36).substr(2, 9) + '-' + Date.now();
+    }
+
+    function storeSession(username, role) {
+      const loginTime = new Date();
+      const sessionId = generateSessionID();
+      const date = loginTime.toLocaleDateString();
+
+      const session = {
+        sessionId,
+        username,
+        role,
+        loginTime: loginTime.toLocaleString(),
+        logoutTime: null,
+        date
+      };
+
+      let sessions = JSON.parse(localStorage.getItem("sessions")) || [];
+      sessions.push(session);
+      localStorage.setItem("sessions", JSON.stringify(sessions));
+      sessionStorage.setItem("activeSessionId", sessionId);
+    }
+
+    function recordLogoutTime() {
+      const sessionId = sessionStorage.getItem("activeSessionId");
+      if (!sessionId) return;
+
+      let sessions = JSON.parse(localStorage.getItem("sessions")) || [];
+      sessions = sessions.map(session => {
+        if (session.sessionId === sessionId && session.logoutTime === null) {
+          session.logoutTime = new Date().toLocaleString();
+        }
+        return session;
+      });
+
+      localStorage.setItem("sessions", JSON.stringify(sessions));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback - Smart Complaint System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      background-image: url("login.png");
+      color: #333;
+      padding: 50px;
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      padding: 30px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      resize: none;
+    }
+    button, .home-btn {
+      padding: 10px 20px;
+      margin-top: 20px;
+      background-color: #48bb78;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      text-decoration: none;
+    }
+    button:hover, .home-btn:hover {
+      background-color: #2f855a;
+    }
+    #responseMessage {
+      margin-top: 20px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Submit Your Feedback</h2>
+    
+    <form id="feedbackForm">
+      <textarea id="feedbackText" placeholder="Write your feedback here..."></textarea><br>
+      <button type="button" onclick="submitFeedback()">Submit Feedback</button>
+    </form>
+
+    <p id="responseMessage"></p>
+
+    <!-- Back to Home button -->
+    <a class="home-btn" href="http://localhost:8080/smartapp/home.jsp">Back to Home</a>
+  </div>
+
+  <script>
+    function submitFeedback() {
+      const feedbackText = document.getElementById('feedbackText').value.trim();
+      const message = document.getElementById('responseMessage');
+
+      if (feedbackText === "") {
+        alert("Please enter your feedback before submitting.");
+        return;
+      }
+
+      const feedback = {
+        username: "User_" + new Date().getTime(),
+        feedback: feedbackText,
+        date: new Date().toLocaleString()
+      };
+
+      let feedbacks = JSON.parse(localStorage.getItem('feedbacks')) || [];
+      feedbacks.push(feedback);
+      localStorage.setItem('feedbacks', JSON.stringify(feedbacks));
+
+      document.getElementById('feedbackForm').reset();
+      message.textContent = "✅ Thank you for your feedback!";
+    }
+  </script>
+
+</body>
+</html>

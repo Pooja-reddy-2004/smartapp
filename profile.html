@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>User Profile - Smart Complaint System</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+    .profile-box {
+      background-color: rgba(0, 0, 0, 0.4);
+      padding: 30px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+    .profile-box p {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+    .btn {
+      margin-top: 20px;
+      display: inline-block;
+      padding: 10px 20px;
+      background: #48bb78;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .btn:hover {
+      background: #2f855a;
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-box" id="profileBox">
+    <h2>Loading Profile...</h2>
+  </div>
+
+  <a href="http://localhost:8080/smartapp/home.jsp" class="btn">Back to Home</a>
+
+  <script>
+    fetch("profile.json")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("profileBox").innerHTML = `
+          <h2>User Profile</h2>
+          <p><strong>Username:</strong> ${data.username}</p>
+          <p><strong>Email:</strong> ${data.email}</p>
+          <p><strong>Role:</strong> ${data.role}</p>
+          <p><strong>Complaints Filed:</strong> ${data.complaintsFiled}</p>
+        `;
+      })
+      .catch(() => {
+        document.getElementById("profileBox").innerHTML = "<h2>Error loading profile.</h2>";
+      });
+  </script>
+</body>
+</html>

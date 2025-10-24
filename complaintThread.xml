@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<complaints>
+  <complaint>
+    <user>Ravi</user>
+    <title>Water Leakage</title>
+    <category>Water</category>
+    <description>Pipe leaking near Block A</description>
+  </complaint>
+</complaints>

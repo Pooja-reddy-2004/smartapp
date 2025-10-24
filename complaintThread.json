@@ -1,0 +1,15 @@
+{
+    "threads": [
+      {
+        "id": 1,
+        "response": "Issue forwarded to Maintenance team.",
+        "status": "In Progress"
+      },
+      {
+        "id": 2,
+        "response": "Electrician scheduled for repair tomorrow.",
+        "status": "Resolved"
+      }
+    ]
+  }
+  

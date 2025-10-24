@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Logs</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #2d3748;
+      background-image: url("login.png");
+      color: white;
+      padding: 30px;
+    }
+    .log {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="log">
+    <h2>Admin Login / Logout Activity</h2>
+    <p><b>Logged in at:</b> <span id="loginTime"></span></p>
+    <p><b>Total Visits:</b> <span id="visitCount"></span></p>
+    <button onclick="window.location.href='home.jsp'">Back to Home</button>
+  </div>
+
+  <script>
+    document.getElementById("loginTime").innerText = localStorage.getItem("loginTime") || "Unknown";
+    document.getElementById("visitCount").innerText = getCookie("visitCount") || "1";
+
+    function getCookie(name) {
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop().split(';').shift();
+    }
+  </script>
+</body>
+</html>
